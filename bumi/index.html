@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" con tent="width=device-width, initial-scale=1.0">
+    <title>BumiData - Dashboard & Admin Panel</title>
+    <!-- Menghubungkan ke file CSS eksternal -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">BumiData</div>
+        <div class="menu-items">
+            <button onclick="alert('Menu Krisis')">KRISIS</button>
+            <button onclick="hitungJejakKarbonSimulasi()">KALKULATOR</button>
+            <button onclick="alert('Menu Solusi')">SOLUSI</button>
+            <button onclick="alert('Menu Timeline')">TIMELINE</button>
+            <button onclick="alert('Menu Aksi')">AKSI</button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div class="container">
+        
+        <!-- BAGIAN KIRI -->
+        <div class="kiri">
+            <div class="sub-title">MEMAHAMI KRISIS LEWAT DATA</div>
+            <div class="judul">
+                Bumi Kita<br>
+                Sedang <span class="orange">Tidak</span><br>
+                Baik-Baik Saja
+            </div>
+            <div class="deskripsi">
+                BumiData menganalisis data lingkungan hidup Indonesia dan global secara terbuka agar kita semua memahami skalanya dan mulai bertindak.
+            </div>
+            <div class="tombol-group">
+                <button class="btn btn-krisis" onclick="simulasiTambahKerusakan()">Lihat Data Krisis</button>
+                <button class="btn btn-karbon" onclick="hitungJejakKarbonSimulasi()">Hitung Jejak Karbon</button>
+            </div>
+        </div>
+
+        <!-- BAGIAN KANAN (PANEL INDEKS) -->
+        <div class="kanan">
+            <div class="indeks-title">INDEKS KESEHATAN BUMI : 2024</div>
+            <div class="nilai-indeks" id="indeksVal">42</div>
+            <div class="status-indeks">Status : KRITIS</div>
+            
+            <div class="progress-container" id="progressContainer">
+                <!-- Di-render oleh JavaScript -->
+            </div>
+        </div>
+
+        <!-- STATISTIK KARTU GLOBAL (REAL TIME DATA) -->
+        <div class="stats-grid" id="statsGrid">
+            <!-- Di-render oleh JavaScript -->
+        </div>
+
+        <hr class="separator">
+
+        <!-- ================= PANEL CRUD DATABASE LOKAL ================= -->
+        <div class="crud-panel">
+            <h2>Panel Manajemen Data Krisis (CRUD Lokal)</h2>
+            <p>Kelola data indikator krisis yang tampil di panel kanan secara langsung pada database browser Anda.</p>
+            
+            <!-- Form untuk Create & Update -->
+            <form id="crudForm" class="crud-form">
+                <input type="hidden" id="formIndex" value="">
+                <div class="form-group">
+                    <label for="namaIndikator">Nama Indikator:</label>
+                    <input type="text" id="namaIndikator" placeholder="Contoh: Polusi Plastik" required>
+                </div>
+                <div class="form-group">
+                    <label for="nilaiIndikator">Nilai Krisis (0 - 100):</label>
+                    <input type="number" id="nilaiIndikator" min="0" max="100" placeholder="Contoh: 85" required>
+                </div>
+                <div class="form-group">
+                    <label for="warnaIndikator">Warna Bar:</label>
+                    <input type="color" id="warnaIndikator" value="#ff0000">
+                </div>
+                <div class="form-buttons">
+                    <button type="submit" id="btnSubmit" class="btn-action btn-add">Tambah Indikator</button>
+                    <button type="button" id="btnBatal" class="btn-action btn-cancel" style="display:none;" onclick="resetForm()">Batal</button>
+                </div>
+            </form>
+
+            <!-- Tabel Data (Read, Update, Delete) -->
+            <div class="table-container">
+                <table class="crud-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Indikator</th>
+                            <th>Nilai</th>
+                            <th>Warna</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="crudTableBody">
+                        <!-- Data rows dimasukkan oleh JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Menghubungkan ke file JavaScript eksternal -->
+    <script src="app.js"></script>
+</body>
+</html>
